@@ -1,0 +1,66 @@
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const card = document.getElementById("card");
+
+  // Faster runaway No button
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Confetti function
+  function createConfetti() {
+    for (let i = 0; i < 80; i++) {
+      const confetti = document.createElement("div");
+      confetti.style.position = "absolute";
+      confetti.style.width = "8px";
+      confetti.style.height = "8px";
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      confetti.style.left = Math.random() * 100 + "%";
+      confetti.style.top = "-10px";
+      confetti.style.borderRadius = "50%";
+      confetti.style.opacity = "0.9";
+      confetti.style.animation = "fall 2.5s linear forwards";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 2500);
+    }
+  }
+
+  // Add falling animation
+  const style = document.createElement("style");
+  style.innerHTML = `
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // YES button emotional message
+  yesBtn.addEventListener("click", () => {
+    createConfetti();
+
+    card.innerHTML = `
+      <h1>Siyamthanda… 🥺❤️</h1>
+
+      <p style="font-size:17px; line-height:1.7; margin-top:15px;">
+        I need you to know something straight from my heart.<br><br>
+
+        Choosing you is something I’ll never regret. Loving you feels natural,
+        safe, and real — like something I was meant to do 💞<br><br>
+
+        I’m grateful that we gave *us* a chance. What we share means more to me
+        than I can ever explain, and I never want to lose the connection we’ve built 💖<br><br>
+
+        I know I’m not perfect. I mess up sometimes, but my love for you never changes.
+        You have never been a burden — you are a blessing, and I cherish you deeply 🥹✨<br><br>
+
+        I made this because I wanted to show you, in my own little way,
+        just how much you truly mean to me 💌<br><br>
+
+        <strong>I love you
